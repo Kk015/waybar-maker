@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waybar Maker - Design Your Waybar Configuration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Full Width Preview Section -->
+        <div class="preview-panel">
+            <h2>Preview</h2>
+            <div id="waybar-preview" class="waybar-preview">
+                <div id="preview-desktop" class="preview-desktop"></div>
+                <div id="waybar-bar" class="waybar-bar">
+                    <div class="modules-left-preview"></div>
+                    <div class="modules-center-preview"></div>
+                    <div class="modules-right-preview"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Panel: Configuration -->
+            <div class="config-panel">
+                <div class="panel-section">
+                    <h2>Bar Settings</h2>
+                    <div class="form-group">
+                        <label for="position">Position:</label>
+                        <select id="position">
+                            <option value="top">Top</option>
+                            <option value="bottom">Bottom</option>
+                            <option value="left">Left</option>
+                            <option value="right">Right</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="layer">Layer:</label>
+                        <select id="layer">
+                            <option value="top">Top</option>
+                            <option value="bottom" selected>Bottom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height:</label>
+                        <input type="number" id="height" value="30" min="10" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="spacing">Spacing:</label>
+                        <input type="number" id="spacing" value="4" min="0" max="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="margin">Margin:</label>
+                        <input type="text" id="margin" value="0" placeholder="e.g., 10px 5px">
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Modules</h2>
+                    <div class="modules-container">
+                        <div class="module-group">
+                            <h3>Left Modules</h3>
+                            <div id="modules-left" class="module-list"></div>
+                            <button class="btn-add-module" onclick="addModule('left')">+ Add Module</button>
+                        </div>
+                        <div class="module-group">
+                            <h3>Center Modules</h3>
+                            <div id="modules-center" class="module-list"></div>
+                            <button class="btn-add-module" onclick="addModule('center')">+ Add Module</button>
+                        </div>
+                        <div class="module-group">
+                            <h3>Right Modules</h3>
+                            <div id="modules-right" class="module-list"></div>
+                            <button class="btn-add-module" onclick="addModule('right')">+ Add Module</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Generated Config -->
+            <div class="config-output-panel">
+                <div class="panel-header">
+                    <h2>Generated Config</h2>
+                    <button class="btn-download" onclick="downloadConfig()">📥 Download</button>
+                </div>
+                <pre id="config-output" class="config-output"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module Modal -->
+    <div id="module-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModuleModal()">&times;</span>
+            <h2>Add Module</h2>
+            <div class="form-group">
+                <label for="module-type">Module Type:</label>
+                <select id="module-type">
+                    <option value="battery">Battery</option>
+                    <option value="clock">Clock</option>
+                    <option value="cpu">CPU</option>
+                    <option value="memory">Memory</option>
+                    <option value="network">Network</option>
+                    <option value="pulseaudio">PulseAudio</option>
+                    <option value="tray">Tray</option>
+                    <option value="workspaces">Workspaces</option>
+                    <option value="window">Window</option>
+                    <option value="idle_inhibitor">Idle Inhibitor</option>
+                    <option value="custom">Custom</option>
+                </select>
+            </div>
+            <div id="module-config" class="module-config-form"></div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="saveModule()">Add Module</button>
+                <button class="btn-secondary" onclick="closeModuleModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
